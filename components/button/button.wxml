@@ -1,0 +1,15 @@
+<!-- 按钮组件 -->
+<button
+  class="custom-btn btn-{{type}} btn-{{size}} {{plain ? 'btn-plain' : ''}} {{disabled ? 'btn-disabled' : ''}} {{loading ? 'btn-loading' : ''}}"
+  disabled="{{disabled || loading}}"
+  open-type="{{openType}}"
+  bindtap="onTap"
+  bindgetuserinfo="onGetUserInfo"
+  bindgetphonenumber="onGetPhoneNumber"
+  bindopensetting="onOpenSetting"
+>
+  <view class="btn-content">
+    <view class="loading-icon" wx:if="{{loading}}"></view>
+    <text>{{text}}</text>
+  </view>
+</button>

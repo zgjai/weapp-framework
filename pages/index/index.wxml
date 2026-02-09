@@ -1,0 +1,117 @@
+<!--pages/index/index.wxml-->
+<view class="index-container">
+  
+  <!-- 用户信息区域 -->
+  <view class="user-section card">
+    <block wx:if="{{hasUserInfo}}">
+      <view class="user-info flex">
+        <image class="user-avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+        <view class="user-detail flex-1 ml-md">
+          <text class="user-name text-lg text-bold">{{userInfo.nickName}}</text>
+          <text class="user-desc text-sm text-secondary mt-xs">欢迎使用微信小程序框架</text>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="login-section flex-center">
+        <custom-button 
+          wx:if="{{canIUseGetUserProfile}}"
+          type="primary" 
+          size="medium"
+          bind:tap="getUserProfile"
+        >
+          点击登录
+        </custom-button>
+        <button wx:else open-type="getUserInfo" bindgetuserinfo="getUserInfo">
+          点击登录
+        </button>
+      </view>
+    </block>
+  </view>
+
+  <!-- 轮播图 -->
+  <view class="banner-section">
+    <swiper 
+      class="banner-swiper" 
+      indicator-dots 
+      autoplay 
+      interval="3000" 
+      duration="500"
+      circular
+      indicator-color="rgba(255, 255, 255, 0.5)"
+      indicator-active-color="#1677ff"
+      bindchange="onBannerChange"
+    >
+      <block wx:for="{{bannerList}}" wx:key="id">
+        <swiper-item>
+          <image 
+            class="banner-image" 
+            src="{{item.image}}" 
+            mode="aspectFill"
+            data-index="{{index}}"
+            bindtap="onBannerTap"
+          ></image>
+        </swiper-item>
+      </block>
+    </swiper>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="grid-section card">
+    <view class="grid-list">
+      <block wx:for="{{gridList}}" wx:key="id">
+        <view 
+          class="grid-item" 
+          data-item="{{item}}"
+          bindtap="onGridTap"
+        >
+          <view class="grid-icon">{{item.icon}}</view>
+          <text class="grid-name text-sm">{{item.name}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 内容列表 -->
+  <view class="list-section">
+    <view class="list-header flex-between mb-md">
+      <text class="list-title text-lg text-bold">内容列表</text>
+      <text class="list-more text-sm text-secondary">更多 ></text>
+    </view>
+
+    <!-- 列表项 -->
+    <block wx:if="{{list.length > 0}}">
+      <view 
+        wx:for="{{list}}" 
+        wx:key="id" 
+        class="list-item card"
+        data-item="{{item}}"
+        bindtap="onListItemTap"
+      >
+        <view class="list-item-content flex">
+          <image class="list-item-image" src="{{item.image}}" mode="aspectFill"></image>
+          <view class="list-item-info flex-1 ml-md">
+            <text class="list-item-title text-md text-bold text-ellipsis-2">{{item.title}}</text>
+            <text class="list-item-desc text-sm text-secondary mt-xs text-ellipsis">{{item.desc}}</text>
+            <text class="list-item-time text-xs text-tertiary mt-xs">{{item.time}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 加载状态 -->
+    <custom-loading wx:if="{{loading}}" />
+
+    <!-- 空状态 -->
+    <view wx:if="{{!loading && list.length === 0}}" class="empty-container">
+      <text class="empty-icon">📦</text>
+      <text class="text-secondary">暂无数据</text>
+    </view>
+
+    <!-- 加载更多提示 -->
+    <view wx:if="{{!loading && list.length > 0 && !hasMore}}" class="load-more-tip text-center text-tertiary mt-md mb-md">
+      没有更多了
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,27 @@
+<!-- 模态框组件 -->
+<view class="modal-mask {{isShow ? 'show' : ''}}" catchtap="onMaskClick">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">{{title}}</text>
+    </view>
+    <view class="modal-body">
+      <text class="modal-text">{{content}}</text>
+    </view>
+    <view class="modal-footer">
+      <button 
+        class="modal-btn modal-cancel" 
+        wx:if="{{showCancel}}"
+        bindtap="onCancel"
+      >
+        {{cancelText}}
+      </button>
+      <button 
+        class="modal-btn modal-confirm" 
+        style="color: {{confirmColor}}"
+        bindtap="onConfirm"
+      >
+        {{confirmText}}
+      </button>
+    </view>
+  </view>
+</view>

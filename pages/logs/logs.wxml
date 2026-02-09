@@ -1,0 +1,57 @@
+<!--pages/logs/logs.wxml-->
+<view class="logs-container">
+  
+  <!-- 操作栏 -->
+  <view class="action-bar card">
+    <view class="filter-tabs flex">
+      <block wx:for="{{filterTypes}}" wx:key="value">
+        <view 
+          class="filter-tab {{filterType === item.value ? 'active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="onFilterChange"
+        >
+          {{item.label}}
+        </view>
+      </block>
+    </view>
+    
+    <view class="action-buttons flex mt-md">
+      <button class="action-btn" size="mini" bindtap="onExportLogs">导出日志</button>
+      <button class="action-btn" size="mini" type="warn" bindtap="onClearLogs">清空日志</button>
+    </view>
+  </view>
+
+  <!-- 日志列表 -->
+  <view class="logs-list">
+    <block wx:for="{{logs}}" wx:key="id">
+      <view 
+        wx:if="{{filterType === 'all' || item.type === filterType}}"
+        class="log-item card log-{{item.type}}"
+        data-log="{{item}}"
+        bindtap="onLogTap"
+      >
+        <view class="log-header flex-between">
+          <view class="log-type-badge log-type-{{item.type}}">
+            {{item.type}}
+          </view>
+          <text class="log-time text-xs text-tertiary">{{item.timeStr}}</text>
+        </view>
+        
+        <view class="log-content mt-sm">
+          <text class="log-message text-md">{{item.message}}</text>
+        </view>
+        
+        <view class="log-detail mt-xs">
+          <text class="text-sm text-secondary text-ellipsis">{{item.detail}}</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view wx:if="{{logs.length === 0}}" class="empty-container">
+      <text class="empty-icon">📋</text>
+      <text class="text-secondary">暂无日志记录</text>
+    </view>
+  </view>
+
+</view>

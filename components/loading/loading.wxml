@@ -1,0 +1,15 @@
+<!-- 加载组件 -->
+<view 
+  class="loading-mask {{isShow ? 'show' : ''}}" 
+  style="background: rgba(0, 0, 0, {{maskOpacity}})"
+  catchtap="onMaskClick"
+>
+  <view class="loading-content">
+    <view class="loading-animation">
+      <view class="loading-dot"></view>
+      <view class="loading-dot"></view>
+      <view class="loading-dot"></view>
+    </view>
+    <text class="loading-text" wx:if="{{text}}">{{text}}</text>
+  </view>
+</view>

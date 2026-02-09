@@ -1,0 +1,133 @@
+/* pages/logs/logs.wxss */
+
+.logs-container {
+  padding: var(--spacing-md);
+  padding-bottom: calc(var(--spacing-xl) + constant(safe-area-inset-bottom));
+  padding-bottom: calc(var(--spacing-xl) + env(safe-area-inset-bottom));
+}
+
+/* ========== 操作栏 ========== */
+.action-bar {
+  margin-bottom: var(--spacing-md);
+}
+
+/* 筛选标签 */
+.filter-tabs {
+  justify-content: space-around;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.filter-tab {
+  flex: 1;
+  text-align: center;
+  padding: var(--spacing-sm) 0;
+  font-size: var(--font-md);
+  color: var(--text-secondary);
+  position: relative;
+  transition: var(--transition);
+}
+
+.filter-tab.active {
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.filter-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background-color: var(--primary-color);
+  border-radius: 2rpx;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+.action-btn {
+  flex: 1;
+}
+
+/* ========== 日志列表 ========== */
+.logs-list {
+  margin-bottom: var(--spacing-md);
+}
+
+.log-item {
+  margin-bottom: var(--spacing-md);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.log-item:active {
+  opacity: 0.9;
+  transform: translateY(2rpx);
+}
+
+/* 日志类型边框 */
+.log-item.log-info {
+  border-left: 6rpx solid var(--info-color);
+}
+
+.log-item.log-warning {
+  border-left: 6rpx solid var(--warning-color);
+}
+
+.log-item.log-error {
+  border-left: 6rpx solid var(--error-color);
+}
+
+/* 日志头部 */
+.log-header {
+  align-items: center;
+}
+
+/* 类型徽章 */
+.log-type-badge {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-xs);
+  color: #ffffff;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.log-type-badge.log-type-info {
+  background-color: var(--info-color);
+}
+
+.log-type-badge.log-type-warning {
+  background-color: var(--warning-color);
+}
+
+.log-type-badge.log-type-error {
+  background-color: var(--error-color);
+}
+
+/* 日志时间 */
+.log-time {
+  color: var(--text-tertiary);
+}
+
+/* 日志内容 */
+.log-content {
+  line-height: 1.6;
+}
+
+.log-message {
+  color: var(--text-primary);
+  word-break: break-all;
+}
+
+/* 日志详情 */
+.log-detail {
+  line-height: 1.5;
+}
